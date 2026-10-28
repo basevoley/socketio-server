@@ -71,6 +71,11 @@ io.on('connection', (socket) => {
         io.to(roomKey).emit('updateConfig', data);
     });
 
+    socket.on('triggerEffect', (data) => {
+        debug(`triggerEffect received from ${socket.id}: ${JSON.stringify(data)}`);
+        io.to(roomKey).emit('triggerEffect', data);
+    });
+
     socket.on('reload', (data) => {
         debug(`reload received from ${socket.id}: ${JSON.stringify(data)}`);
         io.to(roomKey).emit('reload', data);
