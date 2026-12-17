@@ -3,6 +3,7 @@ const { Server } = require('socket.io');
 const http = require('http');
 const path = require('path');
 const debug = require('debug')('app:server');
+const { createFvcmProxy } = require('./fvcmProxy');
 
 const app = express();
 const server = http.createServer(app);
@@ -132,6 +133,9 @@ app.get('/proxy/esvoley', (req, res, next) => {
         res.status(502).json({ error: 'Upstream fetch failed', detail: String(err) });
     }
 });
+
+// Proxy for fvcm.es (POST-only form pages, no CORS) — see fvcmProxy.js
+app.use('/proxy/fvcm', createFvcmProxy({ corsOrigins }));
 
 server.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
